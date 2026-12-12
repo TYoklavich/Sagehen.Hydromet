@@ -375,7 +375,7 @@ const AWDB = 'https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1';
 const DENDRA = 'https://api.dendra.science/v2', GEONOR_DS = '5ae879acfe27f432a5102d70'; // Sagehen Creek station, "Precipitation Geonor Freq"
 const DENDRA_LINK = 'https://dendra.science/orgs/ucnrs/status/sagehen-creek';
 const USGS_SITE = '10343500', USGS_LINK = 'https://waterdata.usgs.gov/monitoring-location/USGS-10343500/';
-const mesoLink = id => id === 'SGHP' ? DENDRA_LINK : id === 'USGSP' ? 'https://waterdata.usgs.gov/monitoring-location/USGS-392724120171001/' : `https://mesowest.utah.edu/cgi-bin/droman/meso_base_dyn.cgi?stn=${id}`;
+const mesoLink = id => id === 'SGHP' ? DENDRA_LINK : id === 'USGSP' ? 'https://waterdata.usgs.gov/monitoring-location/USGS-392724120171001/' : `https://viewer.synopticdata.com/table/${id}/basic-weather/now`;  // MesoWest station pages shut down Dec 31 2026
 
 // role: gauge (precip used), met (no precip used)
 // group: basin (in or on the edge of the watershed, the focus), near (within 5 miles), context (Truckee area)
@@ -1095,7 +1095,7 @@ function readHash() {
   const w = h.get('w') || '72h'; S.win = { preset: w, ...windowFromPreset(w) };
 }
 function writeHash() { const st = x => localInput(x).replace(/[-T:]/g, ''); history.replaceState(null, '', location.pathname + location.search + '#' + (S.win.preset === 'custom' ? `s=${st(S.win.a)}&e=${st(S.win.b)}` : `w=${S.win.preset}`)); }
-const SRC = { syn: ['MesoWest', 'https://mesowest.utah.edu/'], geo: ['Field station gauge', DENDRA_LINK], usgs: ['USGS', USGS_LINK], snotel: ['SNOTEL', 'https://nwcc-apps.sc.egov.usda.gov/imap/'], iem: ['Radar amounts', 'https://mesonet.agron.iastate.edu/iemre/'], now: ['Radar now', 'https://mesonet.agron.iastate.edu/docs/nexrad_mosaic/'], nws: ['NWS forecast', 'https://forecast.weather.gov/MapClick.php?lat=39.432&lon=-120.272'], pheno: ['PhenoCam', 'https://phenocam.nau.edu/webcam/sites/sagehen2/'] };
+const SRC = { syn: ['MesoWest', 'https://viewer.synopticdata.com/mw'], geo: ['Field station gauge', DENDRA_LINK], usgs: ['USGS', USGS_LINK], snotel: ['SNOTEL', 'https://nwcc-apps.sc.egov.usda.gov/imap/'], iem: ['Radar amounts', 'https://mesonet.agron.iastate.edu/iemre/'], now: ['Radar now', 'https://mesonet.agron.iastate.edu/docs/nexrad_mosaic/'], nws: ['NWS forecast', 'https://forecast.weather.gov/MapClick.php?lat=39.432&lon=-120.272'], pheno: ['PhenoCam', 'https://phenocam.nau.edu/webcam/sites/sagehen2/'] };
 function setStatus(k, cls, msg) { S.status[k] = { cls, msg }; document.getElementById('status').innerHTML = Object.entries(S.status).map(([k2, s]) => `<span class="${s.cls}"><a href="${SRC[k2][1]}" target="_blank" rel="noopener">${SRC[k2][0]}</a> ${s.msg}</span>`).join(' '); }
 
 /* ======================================================================
