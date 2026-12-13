@@ -421,7 +421,7 @@ const BASIN = [[-120.2598,39.4077],[-120.2613,39.4067],[-120.2628,39.4091],[-120
 const CENTER = { lat: 39.432, lon: -120.272 };
 const NWS_GRID = 'https://api.weather.gov/gridpoints/REV/28,105';
 // PhenoCam daily summaries, copied by the Alta Hydromet Action (PhenoCam's CSVs send no CORS header).
-const PHENO_URL = 'https://raw.githubusercontent.com/Tyler-Y42/Alta.Hydromet/data/sagehen/phenocam.json';
+const PHENO_URL = 'https://raw.githubusercontent.com/TYoklavich/Alta.Hydromet/data/sagehen/phenocam.json';
 // Snow on the meadow: the blue share of the ROI, b/(r+g+b), averaged over the two meadow cameras. Against Independence
 // Creek SNOTEL depth (1 in or more, 2 mi N, 6,440 ft) over 2017 to 2026 a cutoff of 0.32 agreed on 96% of 3,218 days;
 // most disagreements are dustings in Oct to Dec and the meadow melting out at a different pace in April.
@@ -2034,7 +2034,7 @@ function initUI() {
     `Sources. Weighing gauge: <a href="${DENDRA_LINK}" target="_blank" rel="noopener">UC Natural Reserve System, Sagehen Creek station (Dendra)</a>. Weather and other gauges: ${SYN_IDS.map(id => `<a href="${mesoLink(id)}" target="_blank" rel="noopener">${id}</a>`).join(', ')} via the <a href="https://docs.synopticdata.com/services/time-series" target="_blank" rel="noopener">Synoptic API</a>.`,
     `Streamflow: <a href="${USGS_LINK}" target="_blank" rel="noopener">USGS 10343500</a>. Snowpack: NRCS SNOTEL ${SNOTEL.map(s => `<a href="${snotelLink(s.num)}" target="_blank" rel="noopener">${s.name}</a>`).join(', ')} via <a href="https://wcc.sc.egov.usda.gov/awdbRestApi/swagger-ui/index.html" target="_blank" rel="noopener">AWDB</a>.`,
     `Radar: <a href="https://mesonet.agron.iastate.edu/iemre/" target="_blank" rel="noopener">IEM IEMRE</a> (NCEP Stage IV, NOAA MRMS) and the <a href="https://mesonet.agron.iastate.edu/docs/nexrad_mosaic/" target="_blank" rel="noopener">IEM NEXRAD mosaic</a>. Forecast: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener">NWS gridded forecast</a> (Reno). Cameras: <a href="https://phenocam.nau.edu/webcam/sites/sagehen/" target="_blank" rel="noopener">PhenoCam Network</a>. Watershed: <a href="https://waterdata.usgs.gov/blog/nldi-intro/" target="_blank" rel="noopener">USGS NLDI</a>. Hillshade: Esri.`,
-    `Code: <a href="https://github.com/Tyler-Y42/Sagehen.Hydromet" target="_blank" rel="noopener">github.com/Tyler-Y42/Sagehen.Hydromet</a>. Source research: RESEARCH.md in the repository.`,
+    `Code: <a href="https://github.com/TYoklavich/Sagehen.Hydromet" target="_blank" rel="noopener">github.com/TYoklavich/Sagehen.Hydromet</a>. Source research: RESEARCH.md in the repository.`,
   ].join('<br>');
 }
 readHash(); initUI(); loadAll();
